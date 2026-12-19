@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SysPet</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="mood-happy">
+  <main class="layout">
+    <section class="pet" aria-live="polite">
+      <pre id="face" class="face">(^_^)</pre>
+      <p id="mood-name" class="mood-name">happy</p>
+      <p id="speech" class="speech">Waiting for the first measurement...</p>
+    </section>
+
+    <section class="side">
+      <h2>Live numbers</h2>
+      <dl class="stats">
+        <dt>CPU</dt><dd id="v-cpu">-</dd>
+        <dt>Memory</dt><dd id="v-mem">-</dd>
+        <dt>Disk used</dt><dd id="v-disk">-</dd>
+        <dt>Load</dt><dd id="v-load">-</dd>
+        <dt>Temperature</dt><dd id="v-temp">-</dd>
+      </dl>
+      <p id="updated" class="muted">No data yet</p>
+
+      <h2>Last 5 alerts</h2>
+      <ul id="alerts" class="alerts"></ul>
+
+      <p><a href="report.html">Open the last-hour report</a></p>
+    </section>
+  </main>
+  <script src="common.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
