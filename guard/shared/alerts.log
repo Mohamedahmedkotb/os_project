@@ -1,0 +1,12 @@
+2026-12-20T20:11:42Z | GUARD | NEW_PORT | 0.0.0.0:45968 127.0.0.1:45289 [::]:37762
+2026-12-20T20:30:49Z | GUARD | NEW_PORT | 0.0.0.0:9999
+2026-12-20T20:31:34Z | GUARD | NEW_PORT | 0.0.0.0:9999
+2026-12-20T20:35:19Z | GUARD | FILE_CHANGED | protected/secret.txt: FAILED sha256sum: WARNING: 1 computed checksum did NOT match
+2026-12-20T20:37:04Z | GUARD | FILE_CHANGED | protected/secret.txt: FAILED sha256sum: WARNING: 1 computed checksum did NOT match
+2026-12-20T20:37:19Z | GUARD | HIGH_CPU_PROC | yes(98.9%) 
+2026-12-20T20:37:35Z | GUARD | HIGH_CPU_PROC | yes(99.7%) 
+2026-12-20T20:37:50Z | GUARD | HIGH_CPU_PROC | yes(99.8%) 
+2026-12-20T20:38:06Z | GUARD | HIGH_CPU_PROC | yes(99.7%) 
+2026-12-20T20:38:21Z | GUARD | HIGH_CPU_PROC | yes(99.5%) 
+2026-12-20T20:40:06Z | GUARD | FILE_CHANGED | protected/secret.txt: FAILED sha256sum: WARNING: 1 computed checksum did NOT match
+2026-12-20T22:38:29Z | GUARD | FILE_CHANGED | protected/secret.txt: FAILED sha256sum: WARNING: 1 computed checksum did NOT match
