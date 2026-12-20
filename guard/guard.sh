@@ -1,4 +1,3 @@
-#!/usr/bin/env bash
 set -euo pipefail
 
 INTERVAL="${GUARD_INTERVAL:-15}"
@@ -28,8 +27,7 @@ emit_event() {
 
 # Only alert when the problem is new or has changed (no spam every 15 seconds)
 emit_once() {
-  local name="$1" detail="$2" f
-  f="${STATE_DIR}/last_${name}"
+  local name="$1" detail="$2" f="${STATE_DIR}/last_${name}"
   if [[ "$(cat "$f" 2>/dev/null || true)" != "$detail" ]]; then
     printf '%s' "$detail" > "$f"
     emit_event "$name" "$detail"
@@ -66,7 +64,7 @@ check_high_cpu() {
   local hits
   hits="$(ps -eo pcpu=,comm= --sort=-pcpu 2>/dev/null | awk -v t="$CPU_THRESHOLD" '
     $2 !~ /^(guard\.sh|ps|awk|sort|head)$/ && ($1 + 0) >= t {
-      printf "%s(over %s%%) ", $2, t
+      printf "%s(%.1f%%) ", $2, $1
     }
   ' || true)"
   if [[ -n "$hits" ]]; then
@@ -84,4 +82,3 @@ while true; do
   check_high_cpu
   sleep "$INTERVAL" &
   wait $!
-done
