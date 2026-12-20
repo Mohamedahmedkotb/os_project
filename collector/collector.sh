@@ -25,4 +25,11 @@ idle2=$((idle + iowait))
 
 
 }
+get_ram_usage(){
+free -m | awk '/^Mem:/ {printf "%.2f\n", ($2 - $7) / $2 * 100}'
+
+}
 echo "CPU Usage: $(get_cpu_usage)%"
+echo "RAM Usage: $(get_ram_usage)%"
+
+
