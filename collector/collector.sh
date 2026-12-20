@@ -1,4 +1,14 @@
 #!/bin/bash
+# History file location
+HISTORY_FILE="$HOME/syspet/data/history.csv"
+# Initialize the history file
+initialize_history() {
+    mkdir -p "$(dirname "$HISTORY_FILE")"
+
+    if [ ! -s "$HISTORY_FILE" ]; then
+        echo "timestamp,cpu_percent,ram_percent,disk_percent,network_rx,network_tx,load_avg,zombie_count" > "$HISTORY_FILE"
+    fi
+}
 # Calculate overall CPU usage
 get_cpu_usage() {
 read -r cpu user nice system idle iowait irq softirq steal rest < /proc/stat
@@ -61,11 +71,31 @@ get_load_average() {
 get_zombie_count() {
     ps -eo stat | awk '$1 ~ /^Z/ {count++} END {print count+0}'
 }
-echo "CPU Usage: $(get_cpu_usage)%"
-echo "RAM Usage: $(get_ram_usage)%"
-echo "Disk Usage: $(get_disk_usage)%"
-echo "Load Average: $(get_load_average)"
-echo "Zombie Processes: $(get_zombie_count)"
+while true; do
+# Initialize the history file
+initialize_history
+
+# Collect system metrics
+cpu=$(get_cpu_usage)
+ram=$(get_ram_usage)
+disk=$(get_disk_usage)
+load=$(get_load_average)
+zombies=$(get_zombie_count)
+
 read -r network_rx network_tx < <(get_network_usage)
+
+timestamp=$(date +%s)
+
+# Display system metrics
+echo "CPU Usage: $cpu%"
+echo "RAM Usage: $ram%"
+echo "Disk Usage: $disk%"
+echo "Load Average: $load"
+echo "Zombie Processes: $zombies"
 echo "Network RX: $network_rx B/s"
 echo "Network TX: $network_tx B/s"
+
+# Save metrics to history file
+echo "$timestamp,$cpu,$ram,$disk,$network_rx,$network_tx,$load,$zombies" >> "$HISTORY_FILE"
+sleep 3 
+done 
