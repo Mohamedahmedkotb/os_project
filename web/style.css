@@ -1,0 +1,77 @@
+:root {
+  --bg: #dff3e8;
+  --ink: #0f3d2e;
+  --soft: #b7dcc8;
+  --alert: #b42318;
+}
+.mood-happy    { --bg: #dff3e8; --ink: #0f3d2e; --soft: #b7dcc8; }
+.mood-tired    { --bg: #fbefd5; --ink: #6b4a05; --soft: #efd8a2; }
+.mood-hungry   { --bg: #fde2d3; --ink: #7a2e0e; --soft: #f5bda0; }
+.mood-feverish { --bg: #fbd9d9; --ink: #7f1d1d; --soft: #f1a9a9; }
+.mood-scared   { --bg: #e6defa; --ink: #3b2a7a; --soft: #c4b5f0; }
+.mood-worried  { --bg: #dce8f7; --ink: #1d3f6e; --soft: #b0c9ec; }
+.mood-sleeping { --bg: #1f2a44; --ink: #c8d3f0; --soft: #36456b; --alert: #ff8f85; }
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: system-ui, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.5;
+  transition: background 0.6s, color 0.6s;
+}
+a { color: inherit; }
+a:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+
+.layout {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 2rem 1.25rem;
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 2.5rem;
+  align-items: start;
+}
+
+.face {
+  font-family: ui-monospace, "Cascadia Mono", Consolas, monospace;
+  font-size: clamp(3.5rem, 12vw, 8rem);
+  font-weight: 700;
+  margin: 1rem 0 0;
+  white-space: pre;
+}
+.mood-name { font-size: 1.4rem; font-weight: 700; margin: 0; }
+.speech { font-size: 1.1rem; max-width: 34ch; }
+
+h2 { font-size: 1rem; margin: 0 0 0.5rem; }
+.stats {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 0.25rem 1.5rem;
+  margin: 0 0 0.5rem;
+  padding-bottom: 1rem;
+  border-bottom: 2px solid var(--soft);
+}
+.stats dt { opacity: 0.8; }
+.stats dd { margin: 0; font-weight: 700; font-variant-numeric: tabular-nums; }
+.muted { opacity: 0.7; font-size: 0.9rem; }
+
+.alerts { list-style: none; padding: 0; margin: 0 0 1.5rem; }
+.alerts li { padding: 0.4rem 0; border-bottom: 1px solid var(--soft); }
+.alerts .sev { font-weight: 700; }
+.alerts .CRITICAL { color: var(--alert); }
+
+.report { max-width: 800px; margin: 0 auto; padding: 2rem 1.25rem; }
+.report table { border-collapse: collapse; width: 100%; margin-bottom: 1.5rem; }
+.report th, .report td { text-align: left; padding: 0.4rem 0.6rem; border-bottom: 1px solid var(--soft); }
+.chart { width: 100%; height: auto; background: var(--soft); }
+.legend { display: flex; gap: 1.5rem; margin: 0.5rem 0 1.5rem; }
+
+@media (max-width: 700px) {
+  .layout { grid-template-columns: 1fr; gap: 1.5rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  body { transition: none; }
+}
