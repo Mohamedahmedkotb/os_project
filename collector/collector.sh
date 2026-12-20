@@ -29,7 +29,33 @@ get_ram_usage(){
 free -m | awk '/^Mem:/ {printf "%.2f\n", ($2 - $7) / $2 * 100}'
 
 }
+
+get_disk_usage() {
+    df -h / | awk 'NR == 2 {print $5}' | tr -d '%'
+}
+# Calculate network receive and transmit rates
+get_network_usage() {
+
+    local rx1 tx1 rx2 tx2
+    local rx_rate tx_rate
+
+    # First reading
+    read -r rx1 tx1 < <(awk '$1 == "enp0s3:" {print $2, $10}' /proc/net/dev)
+
+    sleep 1
+
+    # Second reading
+    read -r rx2 tx2 < <(awk '$1 == "enp0s3:" {print $2, $10}' /proc/net/dev)
+
+    # Calculate network rates
+    rx_rate=$((rx2 - rx1))
+    tx_rate=$((tx2 - tx1))
+
+    echo "$rx_rate $tx_rate"
+}
 echo "CPU Usage: $(get_cpu_usage)%"
 echo "RAM Usage: $(get_ram_usage)%"
-
-
+echo "Disk Usage: $(get_disk_usage)%"
+read -r network_rx network_tx < <(get_network_usage)
+echo "Network RX: $network_rx B/s"
+echo "Network TX: $network_tx B/s"
