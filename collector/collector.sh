@@ -1,6 +1,11 @@
 #!/bin/bash
+
+# Determine the project directory
+PROJECT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+
 # History file location
-HISTORY_FILE="$HOME/syspet/data/history.csv"
+HISTORY_FILE="${HISTORY_FILE:-$PROJECT_DIR/data/history.csv}"
+
 # Initialize the history file
 initialize_history() {
     mkdir -p "$(dirname "$HISTORY_FILE")"
