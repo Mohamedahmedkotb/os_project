@@ -45,9 +45,20 @@ get_disk_usage() {
 }
 # Calculate network receive and transmit rates
 get_network_usage() {
-
+    local interface 
     local rx1 tx1 rx2 tx2
     local rx_rate tx_rate
+
+ # Detect the default network interface
+    interface=$(ip route show default | awk '{for(i=1; i<=NF; i++) if($i=="dev") {print $(i+1); exit}}')
+
+
+    # Check if a network interface was found
+    if [ -z "$interface" ]; then
+        echo "NA NA"
+        return
+    fi
+
 
     # First reading
     read -r rx1 tx1 < <(awk '$1 == "enp0s3:" {print $2, $10}' /proc/net/dev)
@@ -58,8 +69,14 @@ get_network_usage() {
     read -r rx2 tx2 < <(awk '$1 == "enp0s3:" {print $2, $10}' /proc/net/dev)
 
     # Calculate network rates
+  
     rx_rate=$((rx2 - rx1))
     tx_rate=$((tx2 - tx1))
+# Handle network counter resets
+if [ "$rx_rate" -lt 0 ] || [ "$tx_rate" -lt 0 ]; then
+    echo "NA NA"
+    return
+fi
 
     echo "$rx_rate $tx_rate"
 }
