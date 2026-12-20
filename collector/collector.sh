@@ -53,9 +53,14 @@ get_network_usage() {
 
     echo "$rx_rate $tx_rate"
 }
+# Get the 1-minute load average
+get_load_average() {
+    awk '{print $1}' /proc/loadavg
+}
 echo "CPU Usage: $(get_cpu_usage)%"
 echo "RAM Usage: $(get_ram_usage)%"
 echo "Disk Usage: $(get_disk_usage)%"
+echo "Load Average: $(get_load_average)"
 read -r network_rx network_tx < <(get_network_usage)
 echo "Network RX: $network_rx B/s"
 echo "Network TX: $network_tx B/s"
