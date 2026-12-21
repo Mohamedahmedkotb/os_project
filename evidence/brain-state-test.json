@@ -1,0 +1,30 @@
+{
+    "status": "active",
+    "timestamp": 1797855389,
+    "measurement_timestamp": 1797855385,
+    "mood": "Happy",
+    "reason": "System measurements are within normal limits.",
+    "metrics": {
+        "cpu_percent": 3.66,
+        "ram_percent": 44.69,
+        "disk_percent": 47,
+        "network_rx": 0,
+        "network_tx": 0,
+        "load_avg": 0.14,
+        "zombie_count": 0
+    },
+    "baseline": {
+        "cpu_percent": 4.76,
+        "ram_percent": 43.88,
+        "disk_percent": 47.04,
+        "load_avg": 0.44,
+        "samples": 298
+    },
+    "prediction": {
+        "minutes": 30,
+        "cpu_percent": 13.74,
+        "ram_percent": 45.02,
+        "disk_percent": 47.00,
+        "load_avg": 0.00
+    }
+}

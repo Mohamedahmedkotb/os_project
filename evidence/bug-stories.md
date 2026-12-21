@@ -31,3 +31,42 @@ The Collector now handles both tested termination signals successfully.
 ### Lesson Learned
 
 Long-running scripts should explicitly handle termination signals, especially when deployed inside Docker containers.
+
+## Bug 2 — AppArmor Warnings During Zombie Monitoring
+
+**Problem:**
+
+While testing the collector inside Docker, repeated AppArmor permission-denied messages appeared in the Ubuntu kernel logs.
+
+**Investigation:**
+
+We inspected the kernel logs and found repeated ptrace access denials associated with the `ps` command under Docker's default AppArmor profile.
+
+The original zombie monitoring function used `ps -eo stat` to retrieve process states.
+
+**Solution:**
+
+We replaced the `ps` command with direct access to `/proc/[0-9]*/status` using AWK.
+
+The improved implementation handles unavailable process files and returns `NA` if no process states can be inspected.
+
+We preserved Docker's existing security restrictions, including non-root execution, a read-only root filesystem, dropped capabilities, and no-new-privileges.
+
+**Testing:**
+
+- Bash syntax validation passed.
+- Local zombie detection and recovery passed.
+- Docker image rebuilding succeeded.
+- A temporary zombie process was created on the Ubuntu host.
+- The Docker collector successfully recorded the transition from 0 to 1 and back to 0.
+- No matching AppArmor denial messages were found during the final verification period.
+
+**Evidence:**
+
+`evidence/zombie-monitoring-test.csv`
+
+**Status:** Resolved in the tested environment.
+
+**Lesson learned:**
+
+Direct access to Linux process information can avoid unnecessary permission conflicts while maintaining container security.
