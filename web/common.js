@@ -1,51 +1,51 @@
-const COLS = { ts: "ts", cpu: "cpu", mem: "mem", disk: "disk", load: "load", temp: "temp" };
-
 async function getText(path) {
-  const res = await fetch(path + "?t=" + Date.now(), { cache: "no-store" });
-  if (!res.ok) throw new Error(path + " returned " + res.status);
-  return res.text();
+  const response = await fetch(path, { cache: "no-store" });
+  if (!response.ok) throw new Error(path + ": HTTP " + response.status);
+  return response.text();
 }
 
-function toEpoch(value) {
-  if (/^\d+$/.test(value)) return Number(value);
-  return Date.parse(value) / 1000;
+function fresh(timestamp) {
+  const age = Date.now() / 1000 - timestamp;
+  return Number.isFinite(timestamp) && age >= 0 && age <= 30;
 }
 
 function parseHistory(text) {
-  const lines = text.trim().split("\n");
-  if (lines.length < 2) return [];
-  const header = lines[0].split(",").map((s) => s.trim());
-  const rows = [];
-  for (const line of lines.slice(1)) {
+  const lines = text.trim().split(/\r?\n/);
+  const header = "timestamp,cpu_percent,ram_percent,disk_percent,network_rx,network_tx,load_avg,zombie_count";
+  if (lines.shift() !== header) throw new Error("Incompatible Senses history header");
+  return lines.map(line => {
     const fields = line.split(",");
-    const raw = {};
-    header.forEach((name, i) => (raw[name] = (fields[i] || "").trim()));
-    rows.push({
-      ts: toEpoch(raw[COLS.ts]),
-      cpu: parseFloat(raw[COLS.cpu]),
-      mem: parseFloat(raw[COLS.mem]),
-      disk: parseFloat(raw[COLS.disk]),
-      load: parseFloat(raw[COLS.load]),
-      temp: parseFloat(raw[COLS.temp]),
-    });
-  }
-  return rows.filter((r) => !isNaN(r.ts));
+    if (fields.length !== 8) return null;
+    const values = fields.map(value => /^\d+(\.\d+)?$/.test(value) ? Number(value) : NaN);
+    if (![0, 1, 2, 3, 6].every(i => Number.isFinite(values[i]))) return null;
+    if (![4, 5, 7].every(i => fields[i] === "NA" || Number.isFinite(values[i]))) return null;
+    const [ts, cpu, mem, disk, rx, tx, load, zombies] = values;
+    return { ts, cpu, mem, disk, rx, tx, load, zombies };
+  }).filter(Boolean);
 }
 
-function parseAlerts(text) {
-  const alerts = [];
-  for (const line of text.split("\n")) {
-    const p = line.split("|");
-    if (p.length < 4) continue;
-    alerts.push({ ts: Number(p[0]), severity: p[1], type: p[2], message: p.slice(3).join("|") });
-  }
-  return alerts;
+function parseAlerts(text, guard = false) {
+  return text.split(/\r?\n/).filter(Boolean).map(line => {
+    const [timestamp, kind, ...detail] = line.split("|");
+    if (!/^\d+$/.test(timestamp) || !kind || !detail.length) return null;
+    return {
+      ts: Number(timestamp),
+      severity: guard ? "CRITICAL" : "WARNING",
+      type: guard ? "SECURITY" : kind,
+      message: (guard ? kind + ": " : "") + detail.join("|")
+    };
+  }).filter(Boolean);
 }
 
-function clock(ts) {
-  return new Date(ts * 1000).toLocaleTimeString();
+function mergeAlerts(brainText, guardText) {
+  return [...parseAlerts(brainText).filter(a => a.type !== "Scared"),
+    ...parseAlerts(guardText, true)].sort((a, b) => a.ts - b.ts);
 }
 
 function num(value, unit) {
-  return isNaN(value) ? "-" : value.toFixed(unit === "" ? 2 : 0) + unit;
+  return Number.isFinite(value) ? value.toFixed(1) + unit : "-";
+}
+
+function clock(timestamp) {
+  return new Date(timestamp * 1000).toLocaleTimeString();
 }

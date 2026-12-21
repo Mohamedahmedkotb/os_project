@@ -1,106 +1,176 @@
-const THRESHOLDS = {
-  cpuTired: 70,
-  loadTired: 2.0,
-  diskHungry: 90,
-  tempFever: 75,
-  sleepCpu: 5,
-  sleepMinutes: 5,
-  scaredSeconds: 120,
-};
-const SECURITY_TYPES = ["PORT", "FILE"];
 const POLL_MS = 5000;
 
 const MOODS = {
-  happy:    { face: "(^_^)",  text: "I feel great! Nothing is burning." },
-  tired:    { face: "(-_-)z", text: "I am working so hard... I need a break." },
-  hungry:   { face: "(o_o)~", text: "My disk is almost full. Please feed me some free space." },
-  feverish: { face: "(>_<)",  text: "I am so hot! Open a window!" },
-  scared:   { face: "(O_O)!", text: "Something suspicious happened!" },
-  worried:  { face: "(._.)?", text: "I think trouble is coming soon..." },
-  sleeping: { face: "(u_u)",  text: "Zzz... nobody is using me." },
+  happy: {
+    face: "    !\n .-[cD]_\n(_______]       +\n    ||        .---.\n    ||        |===|\n    ||________|___|___\n    |                 \\~\n    |___.---------. __/\n       ||         ||\n      _[]_       _[]_",
+    text: "RAMel is charged for the next byte!"
+  },
+  tired: {
+    face: "    !\n .-[~_]_\n(_______]       +\n    ||        .---.\n    ||        |===|\n    ||________|___|___\n    |                 \\~\n    |___.---------. __/\n       ||         ||\n      _[]_       _[]_",
+    text: "My hooves could use a recharge."
+  },
+  hungry: {
+    face: "    !\n .-[o<]_\n(_______]       +\n    ||        .---.\n    ||        |===|\n    ||________|___|___\n    |                 \\~\n    |___.---------. __/\n       ||         ||\n      _[]_       _[]_",
+    text: "Spare a byte for a hungry camel?"
+  },
+  feverish: {
+    face: "    !\n .-[x~]_\n(_______]       +\n    ||        .---.\n    ||        |===|\n    ||________|___|___\n    |                 \\~\n    |___.---------. __/\n       ||         ||\n      _[]_       _[]_",
+    text: "Zombie bugs are rattling my bolts!"
+  },
+  scared: {
+    face: "    !\n .-[O!]_\n(_______]       +\n    ||        .---.\n    ||        |===|\n    ||________|___|___\n    |                 \\~\n    |___.---------. __/\n       ||         ||\n      _[]_       _[]_",
+    text: "A strange signal hit my antenna!"
+  },
+  worried: {
+    face: "    !\n .-[o/]_\n(_______]       +\n    ||        .---.\n    ||        |===|\n    ||________|___|___\n    |                 \\~\n    |___.---------. __/\n       ||         ||\n      _[]_       _[]_",
+    text: "My sensors spot a bumpy trail ahead."
+  },
+  sleeping: {
+    face: "    !\n .-[-z]_\n(_______]       +\n    ||        .---.\n    ||        |===|\n    ||________|___|___\n    |                 \\~\n    |___.---------. __/\n       ||         ||\n      _[]_       _[]_",
+    text: "Hooves parked. Dreaming in low power."
+  }
 };
 
-function decideMood(last, rows, alerts, prediction) {
-  const now = Date.now() / 1000;
+function showMood(state) {
+  const mood = state.mood.toLowerCase();
 
-  const recentSecurity = alerts.some(
-    (a) => SECURITY_TYPES.includes(a.type) && now - a.ts < THRESHOLDS.scaredSeconds
-  );
-  if (recentSecurity) return "scared";
-
-  if (last.temp >= THRESHOLDS.tempFever) return "feverish";
-  if (last.disk >= THRESHOLDS.diskHungry) return "hungry";
-  if (last.cpu >= THRESHOLDS.cpuTired || last.load >= THRESHOLDS.loadTired) return "tired";
-
-  if (prediction.startsWith("TROUBLE")) return "worried";
-
-  const windowStart = now - THRESHOLDS.sleepMinutes * 60;
-  const recent = rows.filter((r) => r.ts >= windowStart);
-  const coversWindow = rows.length > 0 && rows[0].ts <= windowStart;
-  if (coversWindow && recent.length > 0 && recent.every((r) => r.cpu < THRESHOLDS.sleepCpu)) return "sleeping";
-
-
-  return "happy";
-}
-
-function showMood(mood, alerts, prediction) {
-  document.body.className = "mood-" + mood;
-  document.getElementById("face").textContent = MOODS[mood].face;
-  document.getElementById("mood-name").textContent = mood;
-
-  let sentence = MOODS[mood].text;
-  if (mood === "scared") {
-    const latest = alerts.filter((a) => SECURITY_TYPES.includes(a.type)).pop();
-    if (latest) sentence += " " + latest.message;
+  if (!MOODS[mood]) {
+    throw new Error("Unknown mood: " + mood);
   }
-  if (mood === "worried") sentence += " " + prediction.replace(/^TROUBLE:?\s*/, "");
-  document.getElementById("speech").textContent = sentence;
+
+  document.body.className = "mood-" + mood;
+
+  document.getElementById("face").textContent =
+    MOODS[mood].face;
+
+  document.getElementById("mood-name").textContent =
+    mood;
+
+  document.getElementById("speech").textContent =
+    MOODS[mood].text + " " + state.reason;
 }
 
 function showNumbers(last) {
-  document.getElementById("v-cpu").textContent = num(last.cpu, "%");
-  document.getElementById("v-mem").textContent = num(last.mem, "%");
-  document.getElementById("v-disk").textContent = num(last.disk, "%");
-  document.getElementById("v-load").textContent = num(last.load, "");
-  document.getElementById("v-temp").textContent = num(last.temp, " C");
-  document.getElementById("updated").textContent = "Last measurement at " + clock(last.ts);
+  document.getElementById("v-cpu").textContent =
+    num(last.cpu, "%");
+
+  document.getElementById("v-mem").textContent =
+    num(last.mem, "%");
+
+  document.getElementById("v-disk").textContent =
+    num(last.disk, "%");
+
+  document.getElementById("v-load").textContent =
+    num(last.load, "");
+
+  document.getElementById("v-rx").textContent =
+    num(last.rx, " B/s");
+
+  document.getElementById("v-tx").textContent =
+    num(last.tx, " B/s");
+
+  document.getElementById("v-zombies").textContent =
+    num(last.zombies, " processes");
+
+  document.getElementById("updated").textContent =
+    "Last measurement at " + clock(last.ts);
 }
 
 function showAlerts(alerts) {
   const list = document.getElementById("alerts");
+
   list.innerHTML = "";
-  const lastFive = alerts.slice(-5).reverse();   // newest first
+
+  const lastFive = alerts.slice(-5).reverse();
+
   if (lastFive.length === 0) {
-    list.innerHTML = "<li>No alerts. Everything is calm.</li>";
+    list.innerHTML =
+      "<li>No alerts. Everything is calm.</li>";
     return;
   }
+
   for (const a of lastFive) {
     const li = document.createElement("li");
     const sev = document.createElement("span");
+
     sev.className = "sev " + a.severity;
     sev.textContent = a.severity;
-    li.append(clock(a.ts) + " ", sev, " " + a.type + ": " + a.message);
+
+    li.append(
+      clock(a.ts) + " ",
+      sev,
+      " " + a.type + ": " + a.message
+    );
+
     list.appendChild(li);
   }
+}
+
+function showWaiting(reason) {
+  document.body.className = "";
+
+  document.getElementById("face").textContent =
+    "(?_?)";
+
+  document.getElementById("mood-name").textContent =
+    "waiting";
+
+  document.getElementById("speech").textContent =
+    reason;
+
+  for (const id of [
+    "v-cpu", "v-mem", "v-disk", "v-load",
+    "v-rx", "v-tx", "v-zombies"
+  ]) {
+    document.getElementById(id).textContent = "-";
+  }
+
+  document.getElementById("updated").textContent =
+    "No current measurements";
 }
 
 async function tick() {
   try {
     const history = await getText("data/history.csv");
-    const alertsText = await getText("data/alerts.log").catch(() => "");
-    const prediction = (await getText("data/prediction.txt").catch(() => "")).trim();
+
+    const alertsText =
+      await getText("data/alerts.log").catch(() => "");
+
+    const state =
+      JSON.parse(await getText("data/state.json"));
 
     const rows = parseHistory(history);
-    const alerts = parseAlerts(alertsText);
-    if (rows.length === 0) throw new Error("history.csv has no rows yet");
+    const guardText = await getText("data/guard_alerts.log").catch(() => "");
+    const alerts = mergeAlerts(alertsText, guardText);
+
+    showAlerts(alerts);
+
+    if (
+      state.status !== "active" ||
+      !state.mood ||
+      !fresh(state.timestamp) ||
+      !fresh(state.measurement_timestamp)
+    ) {
+      showWaiting("Waiting for fresh Brain measurements.");
+      return;
+    }
+
+    if (rows.length === 0) {
+      throw new Error("No measurements available");
+    }
+
     const last = rows[rows.length - 1];
 
+    if (!fresh(last.ts)) {
+      showWaiting("Waiting for fresh Senses measurements.");
+      return;
+    }
+
     showNumbers(last);
-    showAlerts(alerts);
-    showMood(decideMood(last, rows, alerts, prediction), alerts, prediction);
+    showMood(state);
+
   } catch (err) {
-    document.getElementById("speech").textContent =
-      "I cannot feel anything yet. Is the collector running? (" + err.message + ")";
+    showWaiting("Waiting for SysPet: " + err.message);
   }
 }
 

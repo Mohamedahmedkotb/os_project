@@ -1,9 +1,45 @@
 services:
+  data-init:
+    build: ./collector
+    user: "0:0"
+    entrypoint: ["sh", "-c", "chown 1000:1000 /data && chmod 755 /data"]
+    volumes:
+      - ${SYSPET_DATA_DIR:-./runtime-data}:/data
+    restart: "no"
+
+  senses:
+    build: ./collector
+    depends_on:
+      data-init:
+        condition: service_completed_successfully
+    init: true
+    restart: unless-stopped
+    network_mode: host
+    pid: host
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    volumes:
+      - ${SYSPET_DATA_DIR:-./runtime-data}:/data
+
+  brain:
+    build: ./brain
+    depends_on:
+      data-init:
+        condition: service_completed_successfully
+    init: true
+    restart: unless-stopped
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    volumes:
+      - ${SYSPET_DATA_DIR:-./runtime-data}:/data
+
   guard:
-    build:
-      context: ./guard
-      dockerfile: Dockerfile
-    container_name: syspet-guard
+    build: ./guard
+    depends_on:
+      data-init:
+        condition: service_completed_successfully
     restart: unless-stopped
     init: true
     network_mode: host
@@ -11,10 +47,8 @@ services:
     user: "1000:1000"
     working_dir: /
     read_only: true
-    cap_drop:
-      - ALL
-    security_opt:
-      - no-new-privileges:true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
     environment:
       GUARD_INTERVAL: "10"
       GUARD_CPU_THRESHOLD: "85"
@@ -23,4 +57,16 @@ services:
     volumes:
       - ./guard/baselines:/baselines:ro
       - ./guard/protected:/protected:ro
-      - ./shared:/shared:rw
+      - ${SYSPET_DATA_DIR:-./runtime-data}:/shared
+
+  face:
+    image: nginx:alpine
+    depends_on:
+      data-init:
+        condition: service_completed_successfully
+    ports:
+      - "127.0.0.1:8080:80"
+    volumes:
+      - ./web:/usr/share/nginx/html:ro
+      - ${SYSPET_DATA_DIR:-./runtime-data}:/usr/share/nginx/html/data:ro
+    restart: unless-stopped
