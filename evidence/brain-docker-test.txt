@@ -1,0 +1,514 @@
+SysPet Brain started.
+----------------------------------------
+Time: Mon Dec 21 12:17:05 UTC 2026
+Current CPU: 16.00%
+Current RAM: 44.88%
+Current Disk: 47%
+Current Load: 0.11
+Baseline samples: 306
+Average CPU: 4.98%
+Average RAM: 43.90%
+Average Disk: 47.04%
+Average Load: 0.43
+Prediction for the next 30 minutes:
+Predicted CPU: 63.77%
+Predicted RAM: 46.24%
+Predicted Disk: 47.00%
+Predicted Load: 0.00
+Mood: Worried
+Reason: CPU usage may reach 63.77% within 30 minutes.
+----------------------------------------
+----------------------------------------
+Time: Mon Dec 21 12:17:11 UTC 2026
+Current CPU: 1.26%
+Current RAM: 45.03%
+Current Disk: 47%
+Current Load: 0.11
+Baseline samples: 307
+Average CPU: 4.97%
+Average RAM: 43.91%
+Average Disk: 47.04%
+Average Load: 0.43
+Prediction for the next 30 minutes:
+Predicted CPU: 61.07%
+Predicted RAM: 46.52%
+Predicted Disk: 47.00%
+Predicted Load: 0.00
+Mood: Happy
+Reason: System measurements are within normal limits.
+----------------------------------------
+----------------------------------------
+Time: Mon Dec 21 12:17:16 UTC 2026
+Current CPU: 1.54%
+Current RAM: 45.07%
+Current Disk: 47%
+Current Load: 0.10
+Baseline samples: 308
+Average CPU: 4.96%
+Average RAM: 43.91%
+Average Disk: 47.04%
+Average Load: 0.43
+Prediction for the next 30 minutes:
+Predicted CPU: 58.59%
+Predicted RAM: 46.88%
+Predicted Disk: 47.00%
+Predicted Load: 0.03
+Mood: Happy
+Reason: System measurements are within normal limits.
+----------------------------------------
+----------------------------------------
+Time: Mon Dec 21 12:17:21 UTC 2026
+Current CPU: 12.47%
+Current RAM: 45.19%
+Current Disk: 47%
+Current Load: 0.33
+Baseline samples: 309
+Average CPU: 4.98%
+Average RAM: 43.92%
+Average Disk: 47.04%
+Average Load: 0.43
+Prediction for the next 30 minutes:
+Predicted CPU: 62.90%
+Predicted RAM: 47.29%
+Predicted Disk: 47.00%
+Predicted Load: 0.25
+Mood: Worried
+Reason: CPU usage may reach 62.90% within 30 minutes.
+----------------------------------------
+----------------------------------------
+Time: Mon Dec 21 12:17:26 UTC 2026
+Current CPU: 1.29%
+Current RAM: 45.15%
+Current Disk: 47%
+Current Load: 0.62
+Baseline samples: 310
+Average CPU: 4.97%
+Average RAM: 43.92%
+Average Disk: 47.04%
+Average Load: 0.43
+Prediction for the next 30 minutes:
+Predicted CPU: 60.04%
+Predicted RAM: 47.67%
+Predicted Disk: 47.00%
+Predicted Load: 0.64
+Mood: Happy
+Reason: System measurements are within normal limits.
+----------------------------------------
+----------------------------------------
+Time: Mon Dec 21 12:17:31 UTC 2026
+Current CPU: 0.77%
+Current RAM: 45.22%
+Current Disk: 47%
+Current Load: 0.57
+Baseline samples: 311
+Average CPU: 4.96%
+Average RAM: 43.92%
+Average Disk: 47.04%
+Average Load: 0.43
+Prediction for the next 30 minutes:
+Predicted CPU: 57.01%
+Predicted RAM: 48.09%
+Predicted Disk: 47.00%
+Predicted Load: 0.98
+Mood: Happy
+Reason: System measurements are within normal limits.
+----------------------------------------
+----------------------------------------
+Time: Mon Dec 21 12:17:36 UTC 2026
+Current CPU: 0.77%
+Current RAM: 45.29%
+Current Disk: 47%
+Current Load: 0.53
+Baseline samples: 312
+Average CPU: 4.94%
+Average RAM: 43.93%
+Average Disk: 47.04%
+Average Load: 0.43
+Prediction for the next 30 minutes:
+Predicted CPU: 53.88%
+Predicted RAM: 48.51%
+Predicted Disk: 47.00%
+Predicted Load: 1.27
+Mood: Happy
+Reason: System measurements are within normal limits.
+----------------------------------------
+----------------------------------------
+Time: Mon Dec 21 12:17:41 UTC 2026
+Current CPU: 1.54%
+Current RAM: 45.24%
+Current Disk: 47%
+Current Load: 0.48
+Baseline samples: 313
+Average CPU: 4.93%
+Average RAM: 43.93%
+Average Disk: 47.04%
+Average Load: 0.43
+Prediction for the next 30 minutes:
+Predicted CPU: 51.29%
+Predicted RAM: 48.86%
+Predicted Disk: 47.00%
+Predicted Load: 1.52
+Mood: Happy
+Reason: System measurements are within normal limits.
+----------------------------------------
+----------------------------------------
+Time: Mon Dec 21 12:17:46 UTC 2026
+Current CPU: 1.30%
+Current RAM: 45.24%
+Current Disk: 47%
+Current Load: 0.45
+Baseline samples: 314
+Average CPU: 4.92%
+Average RAM: 43.94%
+Average Disk: 47.04%
+Average Load: 0.43
+Prediction for the next 30 minutes:
+Predicted CPU: 48.19%
+Predicted RAM: 49.16%
+Predicted Disk: 47.00%
+Predicted Load: 1.74
+Mood: Happy
+Reason: System measurements are within normal limits.
+----------------------------------------
+----------------------------------------
+Time: Mon Dec 21 12:17:51 UTC 2026
+Current CPU: 1.03%
+Current RAM: 45.12%
+Current Disk: 47%
+Current Load: 0.41
+Baseline samples: 315
+Average CPU: 4.91%
+Average RAM: 43.94%
+Average Disk: 47.04%
+Average Load: 0.43
+Prediction for the next 30 minutes:
+Predicted CPU: 44.93%
+Predicted RAM: 49.41%
+Predicted Disk: 47.00%
+Predicted Load: 1.91
+Mood: Happy
+Reason: System measurements are within normal limits.
+----------------------------------------
+----------------------------------------
+Time: Mon Dec 21 12:17:56 UTC 2026
+Current CPU: 1.29%
+Current RAM: 45.24%
+Current Disk: 47%
+Current Load: 0.38
+Baseline samples: 316
+Average CPU: 4.90%
+Average RAM: 43.94%
+Average Disk: 47.04%
+Average Load: 0.43
+Prediction for the next 30 minutes:
+Predicted CPU: 42.19%
+Predicted RAM: 49.68%
+Predicted Disk: 47.00%
+Predicted Load: 2.06
+Mood: Happy
+Reason: System measurements are within normal limits.
+----------------------------------------
+----------------------------------------
+Time: Mon Dec 21 12:18:01 UTC 2026
+Current CPU: 1.52%
+Current RAM: 45.17%
+Current Disk: 47%
+Current Load: 0.35
+Baseline samples: 317
+Average CPU: 4.89%
+Average RAM: 43.95%
+Average Disk: 47.04%
+Average Load: 0.43
+Prediction for the next 30 minutes:
+Predicted CPU: 39.30%
+Predicted RAM: 49.87%
+Predicted Disk: 47.00%
+Predicted Load: 2.18
+Mood: Happy
+Reason: System measurements are within normal limits.
+----------------------------------------
+----------------------------------------
+Time: Mon Dec 21 12:18:06 UTC 2026
+Current CPU: 2.62%
+Current RAM: 45.31%
+Current Disk: 47%
+Current Load: 0.32
+Baseline samples: 318
+Average CPU: 4.88%
+Average RAM: 43.95%
+Average Disk: 47.04%
+Average Load: 0.43
+Prediction for the next 30 minutes:
+Predicted CPU: 37.45%
+Predicted RAM: 50.15%
+Predicted Disk: 47.00%
+Predicted Load: 2.31
+Mood: Happy
+Reason: System measurements are within normal limits.
+----------------------------------------
+----------------------------------------
+Time: Mon Dec 21 12:18:11 UTC 2026
+Current CPU: 1.54%
+Current RAM: 45.32%
+Current Disk: 47%
+Current Load: 0.29
+Baseline samples: 319
+Average CPU: 4.87%
+Average RAM: 43.96%
+Average Disk: 47.04%
+Average Load: 0.43
+Prediction for the next 30 minutes:
+Predicted CPU: 34.57%
+Predicted RAM: 50.47%
+Predicted Disk: 47.00%
+Predicted Load: 2.42
+Mood: Happy
+Reason: System measurements are within normal limits.
+----------------------------------------
+----------------------------------------
+Time: Mon Dec 21 12:18:16 UTC 2026
+Current CPU: 1.03%
+Current RAM: 45.15%
+Current Disk: 47%
+Current Load: 0.27
+Baseline samples: 320
+Average CPU: 4.86%
+Average RAM: 43.96%
+Average Disk: 47.04%
+Average Load: 0.43
+Prediction for the next 30 minutes:
+Predicted CPU: 31.54%
+Predicted RAM: 50.66%
+Predicted Disk: 47.00%
+Predicted Load: 2.50
+Mood: Happy
+Reason: System measurements are within normal limits.
+----------------------------------------
+----------------------------------------
+Time: Mon Dec 21 12:18:21 UTC 2026
+Current CPU: 1.02%
+Current RAM: 45.07%
+Current Disk: 47%
+Current Load: 0.25
+Baseline samples: 321
+Average CPU: 4.85%
+Average RAM: 43.96%
+Average Disk: 47.04%
+Average Load: 0.43
+Prediction for the next 30 minutes:
+Predicted CPU: 28.36%
+Predicted RAM: 50.77%
+Predicted Disk: 47.00%
+Predicted Load: 2.57
+Mood: Happy
+Reason: System measurements are within normal limits.
+----------------------------------------
+----------------------------------------
+Time: Mon Dec 21 12:18:26 UTC 2026
+Current CPU: 0.77%
+Current RAM: 45.27%
+Current Disk: 47%
+Current Load: 0.23
+Baseline samples: 322
+Average CPU: 4.83%
+Average RAM: 43.97%
+Average Disk: 47.04%
+Average Load: 0.43
+Prediction for the next 30 minutes:
+Predicted CPU: 25.03%
+Predicted RAM: 51.02%
+Predicted Disk: 47.00%
+Predicted Load: 2.60
+Mood: Happy
+Reason: System measurements are within normal limits.
+----------------------------------------
+----------------------------------------
+Time: Mon Dec 21 12:18:32 UTC 2026
+Current CPU: 0.51%
+Current RAM: 45.24%
+Current Disk: 47%
+Current Load: 0.21
+Baseline samples: 323
+Average CPU: 4.82%
+Average RAM: 43.97%
+Average Disk: 47.04%
+Average Load: 0.43
+Prediction for the next 30 minutes:
+Predicted CPU: 21.72%
+Predicted RAM: 51.25%
+Predicted Disk: 47.00%
+Predicted Load: 2.62
+Mood: Happy
+Reason: System measurements are within normal limits.
+----------------------------------------
+----------------------------------------
+Time: Mon Dec 21 12:18:37 UTC 2026
+Current CPU: 0.77%
+Current RAM: 45.31%
+Current Disk: 47%
+Current Load: 0.19
+Baseline samples: 324
+Average CPU: 4.81%
+Average RAM: 43.98%
+Average Disk: 47.04%
+Average Load: 0.43
+Prediction for the next 30 minutes:
+Predicted CPU: 18.62%
+Predicted RAM: 51.55%
+Predicted Disk: 47.00%
+Predicted Load: 2.62
+Mood: Happy
+Reason: System measurements are within normal limits.
+----------------------------------------
+----------------------------------------
+Time: Mon Dec 21 12:18:42 UTC 2026
+Current CPU: 7.18%
+Current RAM: 45.27%
+Current Disk: 47%
+Current Load: 0.24
+Baseline samples: 325
+Average CPU: 4.81%
+Average RAM: 43.98%
+Average Disk: 47.04%
+Average Load: 0.43
+Prediction for the next 30 minutes:
+Predicted CPU: 19.87%
+Predicted RAM: 51.89%
+Predicted Disk: 47.00%
+Predicted Load: 2.64
+Mood: Happy
+Reason: System measurements are within normal limits.
+----------------------------------------
+----------------------------------------
+Time: Mon Dec 21 12:18:47 UTC 2026
+Current CPU: 17.61%
+Current RAM: 45.38%
+Current Disk: 47%
+Current Load: 0.22
+Baseline samples: 326
+Average CPU: 4.85%
+Average RAM: 43.98%
+Average Disk: 47.04%
+Average Load: 0.43
+Prediction for the next 30 minutes:
+Predicted CPU: 27.46%
+Predicted RAM: 52.27%
+Predicted Disk: 47.00%
+Predicted Load: 2.64
+Mood: Happy
+Reason: System measurements are within normal limits.
+----------------------------------------
+----------------------------------------
+Time: Mon Dec 21 12:18:52 UTC 2026
+Current CPU: 1.57%
+Current RAM: 45.55%
+Current Disk: 47%
+Current Load: 0.20
+Baseline samples: 327
+Average CPU: 4.84%
+Average RAM: 43.99%
+Average Disk: 47.04%
+Average Load: 0.42
+Prediction for the next 30 minutes:
+Predicted CPU: 24.14%
+Predicted RAM: 52.69%
+Predicted Disk: 47.00%
+Predicted Load: 2.63
+Mood: Happy
+Reason: System measurements are within normal limits.
+----------------------------------------
+----------------------------------------
+Time: Mon Dec 21 12:18:57 UTC 2026
+Current CPU: 1.03%
+Current RAM: 45.48%
+Current Disk: 47%
+Current Load: 0.18
+Baseline samples: 328
+Average CPU: 4.83%
+Average RAM: 43.99%
+Average Disk: 47.04%
+Average Load: 0.42
+Prediction for the next 30 minutes:
+Predicted CPU: 20.47%
+Predicted RAM: 53.02%
+Predicted Disk: 47.00%
+Predicted Load: 2.58
+Mood: Happy
+Reason: System measurements are within normal limits.
+----------------------------------------
+----------------------------------------
+Time: Mon Dec 21 12:19:02 UTC 2026
+Current CPU: 12.42%
+Current RAM: 45.36%
+Current Disk: 47%
+Current Load: 0.25
+Baseline samples: 329
+Average CPU: 4.85%
+Average RAM: 44.00%
+Average Disk: 47.04%
+Average Load: 0.42
+Prediction for the next 30 minutes:
+Predicted CPU: 24.53%
+Predicted RAM: 53.15%
+Predicted Disk: 47.00%
+Predicted Load: 2.59
+Mood: Happy
+Reason: System measurements are within normal limits.
+----------------------------------------
+----------------------------------------
+Time: Mon Dec 21 12:19:07 UTC 2026
+Current CPU: 3.17%
+Current RAM: 45.48%
+Current Disk: 47%
+Current Load: 0.23
+Baseline samples: 330
+Average CPU: 4.85%
+Average RAM: 44.00%
+Average Disk: 47.04%
+Average Load: 0.42
+Prediction for the next 30 minutes:
+Predicted CPU: 22.36%
+Predicted RAM: 53.33%
+Predicted Disk: 47.00%
+Predicted Load: 2.57
+Mood: Happy
+Reason: System measurements are within normal limits.
+----------------------------------------
+----------------------------------------
+Time: Mon Dec 21 12:19:12 UTC 2026
+Current CPU: 1.56%
+Current RAM: 45.43%
+Current Disk: 47%
+Current Load: 0.21
+Baseline samples: 331
+Average CPU: 4.84%
+Average RAM: 44.01%
+Average Disk: 47.04%
+Average Load: 0.42
+Prediction for the next 30 minutes:
+Predicted CPU: 19.09%
+Predicted RAM: 53.43%
+Predicted Disk: 47.00%
+Predicted Load: 2.53
+Mood: Happy
+Reason: System measurements are within normal limits.
+----------------------------------------
+----------------------------------------
+Time: Mon Dec 21 12:19:17 UTC 2026
+Current CPU: 4.86%
+Current RAM: 45.39%
+Current Disk: 47%
+Current Load: 0.19
+Baseline samples: 332
+Average CPU: 4.84%
+Average RAM: 44.01%
+Average Disk: 47.04%
+Average Load: 0.42
+Prediction for the next 30 minutes:
+Predicted CPU: 17.99%
+Predicted RAM: 53.52%
+Predicted Disk: 47.00%
+Predicted Load: 2.47
+Mood: Happy
+Reason: System measurements are within normal limits.
+----------------------------------------
