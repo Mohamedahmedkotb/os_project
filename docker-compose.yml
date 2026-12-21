@@ -1,0 +1,26 @@
+services:
+  guard:
+    build:
+      context: ./guard
+      dockerfile: Dockerfile
+    container_name: syspet-guard
+    restart: unless-stopped
+    init: true
+    network_mode: host
+    pid: host
+    user: "1000:1000"
+    working_dir: /
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    environment:
+      GUARD_INTERVAL: "10"
+      GUARD_CPU_THRESHOLD: "85"
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=32m
+    volumes:
+      - ./guard/baselines:/baselines:ro
+      - ./guard/protected:/protected:ro
+      - ./shared:/shared:rw
