@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SysPet report: last hour</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="mood-happy">
+  <main class="report">
+    <p><a href="index.html">Back to the pet</a></p>
+    <h1>Last hour</h1>
+    <p id="range" class="muted">Loading...</p>
+
+    <h2>Summary</h2>
+    <table>
+      <thead><tr><th>Metric</th><th>Average</th><th>Minimum</th><th>Maximum</th></tr></thead>
+      <tbody id="summary"></tbody>
+    </table>
+
+    <h2>CPU and memory over time</h2>
+    <svg id="chart" class="chart" viewBox="0 0 600 220" role="img"
+         aria-label="Line chart of CPU and memory usage in the last hour"></svg>
+    <div class="legend"><span>Solid line: CPU %</span><span>Dashed line: memory %</span></div>
+
+    <h2>Security alerts in this hour</h2>
+    <table>
+      <thead><tr><th>Time</th><th>Type</th><th>Message</th></tr></thead>
+      <tbody id="security"></tbody>
+    </table>
+  </main>
+  <script src="common.js"></script>
+  <script src="report.js"></script>
+</body>
+</html>
