@@ -1,0 +1,65 @@
+CPU Usage: 2.84%
+RAM Usage: 40.79%
+Disk Usage: 46%
+Load Average: 0.23
+Zombie Processes: 0
+Network RX: 480 B/s
+Network TX: 10372 B/s
+CPU Usage: 15.57%
+RAM Usage: 40.73%
+Disk Usage: 46%
+Load Average: 0.22
+Zombie Processes: 0
+Network RX: 0 B/s
+Network TX: 0 B/s
+CPU Usage: 15.34%
+RAM Usage: 40.78%
+Disk Usage: 46%
+Load Average: 0.20
+Zombie Processes: 0
+Network RX: 15776 B/s
+Network TX: 3813 B/s
+CPU Usage: 3.08%
+RAM Usage: 40.84%
+Disk Usage: 46%
+Load Average: 0.18
+Zombie Processes: 0
+Network RX: 86 B/s
+Network TX: 86 B/s
+CPU Usage: 0.77%
+RAM Usage: 40.76%
+Disk Usage: 46%
+Load Average: 0.17
+Zombie Processes: 0
+Network RX: 0 B/s
+Network TX: 0 B/s
+CPU Usage: 0.51%
+RAM Usage: 40.69%
+Disk Usage: 46%
+Load Average: 0.15
+Zombie Processes: 0
+Network RX: 0 B/s
+Network TX: 0 B/s
+CPU Usage: 4.44%
+RAM Usage: 40.79%
+Disk Usage: 46%
+Load Average: 0.14
+Zombie Processes: 0
+Network RX: 482 B/s
+Network TX: 5447 B/s
+CPU Usage: 1.54%
+RAM Usage: 40.81%
+Disk Usage: 46%
+Load Average: 0.13
+Zombie Processes: 0
+Network RX: 0 B/s
+Network TX: 0 B/s
+CPU Usage: 11.55%
+RAM Usage: 40.78%
+Disk Usage: 46%
+Load Average: 0.12
+Zombie Processes: 0
+Network RX: 0 B/s
+Network TX: 0 B/s
+Collector stopped safely.
+Exit code: 0
