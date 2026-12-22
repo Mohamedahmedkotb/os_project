@@ -37,7 +37,8 @@ a:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
 
 .face {
   font-family: ui-monospace, "Cascadia Mono", Consolas, monospace;
-  font-size: clamp(3.5rem, 12vw, 8rem);
+  font-size: clamp(0.75rem, 2.1vw, 1.125rem);
+  line-height: 1.05;
   font-weight: 700;
   margin: 1rem 0 0;
   white-space: pre;

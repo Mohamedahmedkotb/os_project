@@ -1,3 +1,4 @@
+#!/usr/bin/env bash
 set -euo pipefail
 
 INTERVAL="${GUARD_INTERVAL:-15}"
@@ -8,11 +9,12 @@ STATE_DIR="${GUARD_STATE_DIR:-/tmp/syspet-guard}"
 
 PORTS_BASELINE="${BASELINE_DIR}/ports.baseline"
 HASHES_BASELINE="${BASELINE_DIR}/files.sha256"
-ALERTS_LOG="${SHARED_DIR}/alerts.log"
+ALERTS_LOG="${SHARED_DIR}/guard.log"
+BRAIN_ALERTS="${SHARED_DIR}/guard_alerts.log"
 GUARD_EVENTS="${SHARED_DIR}/guard_events.csv"
 
 mkdir -p "$SHARED_DIR" "$STATE_DIR"
-touch "$ALERTS_LOG"
+touch "$ALERTS_LOG" "$BRAIN_ALERTS"
 if [[ ! -f "$GUARD_EVENTS" ]]; then
   printf 'timestamp,mood,check,detail\n' > "$GUARD_EVENTS"
 fi
@@ -22,12 +24,14 @@ emit_event() {
   ts="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
   clean_detail="$(printf '%s' "$detail" | tr '\n\r,' '   ' | sed 's/  */ /g')"
   printf '%s | GUARD | %s | %s\n' "$ts" "$check_name" "$clean_detail" | tee -a "$ALERTS_LOG"
+  printf '%s|%s|%s\n' "$(date +%s)" "$check_name" "$clean_detail" >> "$BRAIN_ALERTS"
   printf '%s,SCARED,%s,%s\n' "$ts" "$check_name" "$clean_detail" >> "$GUARD_EVENTS"
 }
 
 # Only alert when the problem is new or has changed (no spam every 15 seconds)
 emit_once() {
-  local name="$1" detail="$2" f="${STATE_DIR}/last_${name}"
+  local name="$1" detail="$2"
+  local f="${STATE_DIR}/last_${name}"
   if [[ "$(cat "$f" 2>/dev/null || true)" != "$detail" ]]; then
     printf '%s' "$detail" > "$f"
     emit_event "$name" "$detail"
@@ -82,3 +86,4 @@ while true; do
   check_high_cpu
   sleep "$INTERVAL" &
   wait $!
+done

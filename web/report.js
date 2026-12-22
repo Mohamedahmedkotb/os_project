@@ -7,10 +7,18 @@ function cell(text) {
 }
 
 function fillSummary(rows) {
-  const metrics = [["CPU %", "cpu"], ["Memory %", "mem"], ["Disk used %", "disk"], ["Load", "load"], ["Temp C", "temp"]];
+  const metrics = [
+  ["CPU %", "cpu"],
+  ["Memory %", "mem"],
+  ["Disk used %", "disk"],
+  ["Load", "load"],
+  ["Network RX (B/s)", "rx"],
+  ["Network TX (B/s)", "tx"],
+  ["Zombie processes", "zombies"]
+];
   const body = document.getElementById("summary");
   for (const [label, key] of metrics) {
-    const values = rows.map((r) => r[key]).filter((v) => !isNaN(v));
+    const values = rows.map((r) => r[key]).filter((v) => Number.isFinite(v));
     const tr = document.createElement("tr");
     if (values.length === 0) {
       tr.append(cell(label), cell("-"), cell("-"), cell("-"));
@@ -24,7 +32,7 @@ function fillSummary(rows) {
 
 function linePoints(rows, key, start) {
   return rows
-    .filter((r) => !isNaN(r[key]))
+    .filter((r) => Number.isFinite(r[key]))
     .map((r) => {
       const x = ((r.ts - start) / HOUR) * 560 + 30;
       const y = 200 - (Math.min(r[key], 100) / 100) * 180;
@@ -60,17 +68,16 @@ function fillSecurity(alerts) {
     body.appendChild(tr);
   }
 }
-
-const SECURITY_TYPES = ["PORT", "FILE"];
+const SECURITY_TYPES = ["SECURITY"];
 
 async function buildReport() {
   try {
     const rows = parseHistory(await getText("data/history.csv"));
-    const alerts = parseAlerts(await getText("data/alerts.log").catch(() => ""));
+    const alerts = parseAlerts(await getText("data/guard_alerts.log").catch(() => ""), true);
     const end = Date.now() / 1000;
     const start = end - HOUR;
-    const lastHour = rows.filter((r) => r.ts >= start);
-    const security = alerts.filter((a) => a.ts >= start && SECURITY_TYPES.includes(a.type));
+    const lastHour = rows.filter((r) => r.ts >= start && r.ts <= end);
+    const security = alerts.filter((a) => a.ts >= start && a.ts <= end && SECURITY_TYPES.includes(a.type));
 
     document.getElementById("range").textContent =
       lastHour.length + " measurements from " + clock(start) + " to " + clock(end);
