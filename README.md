@@ -49,3 +49,26 @@ A real port-detection check can bind a temporary listener to `127.0.0.1` on
 an unused port below 32768 inside Ubuntu, then close it after checking Guard's
 log, Brain's Scared state, and the dashboard/report. Existing baselines and
 protected files need not be changed.
+
+## Passive mood
+
+Passive replaces the zombie-triggered Feverish condition. Zombie measurements
+remain visible. Brain selects Passive for 30 seconds after another device
+successfully requests the dashboard or its polled state endpoint; each remote
+poll renews the window. Low CPU alone no longer selects Passive. Guard alerts
+still take priority. The existing Feverish artwork remains available, but zombie
+counts no longer select it.
+
+Nginx and Brain use host networking to retain the real client address and
+identify the VM's own addresses. Nginx records TCP peer addresses (not forwarded
+headers) in `runtime-data/dashboard_visits.log`. Loopback and this VM's interface
+addresses do not count as remote visitors. No reverse proxy is assumed.
+
+Apply with `docker compose up --build -d brain face`. From another device, open
+`http://<Ubuntu-VM-IP>:8080/`; the VM network must allow access (VirtualBox NAT
+may need port forwarding or a bridged adapter). The server now listens on all
+IPv4 interfaces. This changed listening endpoint can cause Guard to report
+NEW_PORT and Brain to show Scared for its five-minute window. Do not clear the
+logs or disable Guard to bypass that event. After it expires, remote visits can
+select Passive. Leaving the page returns normal mood selection within roughly
+35 seconds. `SYSPET_HTTP_PORT` may override the web port for isolated tests.

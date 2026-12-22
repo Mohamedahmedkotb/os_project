@@ -24,6 +24,7 @@ services:
 
   brain:
     build: ./brain
+    network_mode: host
     depends_on:
       data-init:
         condition: service_completed_successfully
@@ -64,9 +65,12 @@ services:
     depends_on:
       data-init:
         condition: service_completed_successfully
-    ports:
-      - "127.0.0.1:8080:80"
+    network_mode: host
+    environment:
+      SYSPET_HTTP_PORT: "${SYSPET_HTTP_PORT:-8080}"
     volumes:
+      - ./nginx/default.conf.template:/etc/nginx/templates/default.conf.template:ro
       - ./web:/usr/share/nginx/html:ro
+      - ${SYSPET_DATA_DIR:-./runtime-data}:/visits:rw
       - ${SYSPET_DATA_DIR:-./runtime-data}:/usr/share/nginx/html/data:ro
     restart: unless-stopped

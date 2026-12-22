@@ -70,3 +70,18 @@ We preserved Docker's existing security restrictions, including non-root executi
 **Lesson learned:**
 
 Direct access to Linux process information can avoid unnecessary permission conflicts while maintaining container security.
+## Bug 3 — Empty Brain Prediction Values
+
+**Component:** Brain
+
+**Problem:** Brain successfully read system measurements and calculated historical averages, but the predicted values were empty.
+
+**Investigation:** The problem was traced to multiline arithmetic expressions inside the AWK prediction function.
+
+**Solution:** The affected slope, intercept and prediction expressions were rewritten as single-line expressions.
+
+**Testing:** Brain was restarted and successfully produced numerical predictions for CPU, RAM, disk usage and load average. Prediction calculation was subsequently exercised inside Docker.
+
+**Status:** Resolved in the tested environment.
+
+**Lesson learned:** AWK syntax and command output must be verified independently of Bash syntax validation.

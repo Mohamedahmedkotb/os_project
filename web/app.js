@@ -25,6 +25,10 @@ const MOODS = {
     face: "    __\n .-'/ \\\n(____-/\n     \\ \\\n      \\ \\      .---.\n       \\ \\____/     \\__\n       /       [+]     \\~\n       \\___.-------.___/\n           || //   || ||\n           ||//    || ||\n          _||//   _||_||",
     text: "My sensors spot a bumpy trail ahead."
   },
+  passive: {
+    face: "    __\n .-'. \\\n(_____/\n     \\ \\\n      \\ \\      .---.\n       \\ \\____/     \\__\n       /       [+]     \\~\n       \\___.-------.___/\n           || ||   || ||\n           || ||   || ||\n          _||_||  _||_||",
+    text: "A visitor! Standing by while you look around."
+  },
   sleeping: {
     face: "    __\n .-'_ \\\n(____,/\n     \\ \\\n      \\ \\      .---.\n       \\ \\____/     \\__\n       /       [+]     \\__\n       \\___.-------.___/\n           || ||   || ||\n           () ()   () ()\n          _||_||  _||_||",
     text: "Hooves parked. Dreaming in low power."

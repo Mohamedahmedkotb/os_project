@@ -10,6 +10,8 @@ HISTORY_FILE="${HISTORY_FILE:-$DATA_DIR/history.csv}"
 STATE_FILE="${STATE_FILE:-$DATA_DIR/state.json}"
 ALERTS_FILE="${ALERTS_FILE:-$DATA_DIR/alerts.log}"
 GUARD_FILE="${GUARD_FILE:-$DATA_DIR/guard_alerts.log}"
+VISITS_FILE="${VISITS_FILE:-$DATA_DIR/dashboard_visits.log}"
+PASSIVE_WINDOW="${PASSIVE_WINDOW:-30}"
 
 # Configurable thresholds
 CPU_THRESHOLD="${CPU_THRESHOLD:-40}"
@@ -262,6 +264,26 @@ above_baseline() {
     }'
 }
 
+# The web server records the actual TCP peer, never a forwarded header.
+# Host networking lets hostname -I identify this VM's own interface addresses.
+check_remote_visit() {
+    [ -s "$VISITS_FILE" ] || return 1
+    local local_addresses
+    local_addresses="$(hostname -I)" || return 1
+    [ -n "$local_addresses" ] || return 1
+    awk -F'|' -v now="$now" -v window="$PASSIVE_WINDOW" \
+        -v addresses="$local_addresses" '
+    BEGIN {
+        n = split(addresses, local_ips, /[[:space:]]+/)
+        for (i = 1; i <= n; i++) own[local_ips[i]] = 1
+    }
+    NF == 3 && $1 ~ /^[0-9]+([.][0-9]+)?$/ &&
+    $1 >= now-window && $1 <= now && $3 == "200" &&
+    $2 !~ /^127[.]/ && $2 != "::1" && !own[$2] { found = 1 }
+    END { exit !found }
+    ' "$VISITS_FILE"
+}
+
 # Check recent security alerts
 check_guard() {
 
@@ -345,11 +367,10 @@ determine_mood() {
         reason="A recent security event was detected."
         alert_code="SECURITY"
 
-    elif greater_equal "$zombies" "$ZOMBIE_THRESHOLD"; then
+    elif check_remote_visit; then
 
-        mood="Feverish"
-        reason="Detected $zombies zombie processes."
-        alert_code="ZOMBIES"
+        mood="Passive"
+        reason="Another device recently accessed the dashboard."
 
     elif greater_equal "$disk" "$DISK_THRESHOLD"; then
 

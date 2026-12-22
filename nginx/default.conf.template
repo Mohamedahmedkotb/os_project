@@ -1,0 +1,21 @@
+log_format dashboard_visit '$msec|$remote_addr|$status';
+server {
+    listen ${SYSPET_HTTP_PORT};
+    server_name _;
+    root /usr/share/nginx/html;
+    index index.html;
+
+    location / { try_files $uri $uri/ =404; }
+    location = / {
+        access_log /visits/dashboard_visits.log dashboard_visit;
+        try_files /index.html =404;
+    }
+    location = /index.html {
+        access_log /visits/dashboard_visits.log dashboard_visit;
+    }
+    # The dashboard polls this endpoint every five seconds.
+    location = /data/state.json {
+        access_log /visits/dashboard_visits.log dashboard_visit;
+        add_header Cache-Control "no-store";
+    }
+}
